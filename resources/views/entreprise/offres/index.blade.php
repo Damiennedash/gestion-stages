@@ -1,0 +1,71 @@
+{{-- resources/views/entreprise/offres/index.blade.php --}}
+@extends('layouts.app')
+@section('title', 'Mes Offres')
+@section('page-title', 'Mes offres de stage')
+
+@section('content')
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ route('entreprise.offres.create') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-2"></i>Publier une offre
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr>
+                    <th class="ps-3">Titre</th>
+                    <th>Durée</th>
+                    <th>Candidatures</th>
+                    <th>Date limite</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr></thead>
+                <tbody>
+                    @forelse($offres as $offre)
+                    <tr>
+                        <td class="ps-3">
+                            <div class="fw-500" style="font-size:.875rem">{{ $offre->titre }}</div>
+                            @if($offre->lieu)<div class="text-muted" style="font-size:.75rem"><i class="bi bi-geo-alt me-1"></i>{{ $offre->lieu }}</div>@endif
+                        </td>
+                        <td style="font-size:.85rem">{{ $offre->duree }}</td>
+                        <td>
+                            <span class="badge bg-primary rounded-pill">{{ $offre->candidatures_count }}</span>
+                        </td>
+                        <td style="font-size:.82rem; {{ $offre->date_limite->isPast() ? 'color:#EF4444' : '' }}">
+                            {{ $offre->date_limite->format('d/m/Y') }}
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ $offre->statut === 'ouverte' ? 'success' : ($offre->statut === 'fermee' ? 'secondary' : 'primary') }}">
+                                {{ ucfirst($offre->statut) }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a href="{{ route('entreprise.candidatures') }}" class="btn btn-sm btn-outline-info" title="Candidatures">
+                                    <i class="bi bi-people"></i>
+                                </a>
+                                <a href="{{ route('entreprise.offres.edit', $offre) }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form action="{{ route('entreprise.offres.destroy', $offre) }}" method="POST"
+                                      onsubmit="return confirm('Supprimer cette offre ?')">
+                                    @csrf @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr><td colspan="6" class="text-center text-muted py-5">
+                        <i class="bi bi-briefcase fs-3 d-block mb-2"></i>Aucune offre publiée
+                    </td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if($offres->hasPages())<div class="card-footer">{{ $offres->links() }}</div>@endif
+</div>
+@endsection
