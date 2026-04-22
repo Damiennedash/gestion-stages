@@ -4,11 +4,23 @@ use Illuminate\Database\Eloquent\Model;
 
 class Rapport extends Model
 {
-    protected $fillable = ['stage_id','etudiant_id','titre','fichier_path','statut','commentaire_tuteur','commentaire_admin','date_soumission','date_validation'];
+    protected $fillable = ['stage_id','etudiant_id','titre','fichier_path','statut','commentaire_tuteur','commentaire_admin','note','mention','date_soumission','date_validation'];
     protected $casts    = ['date_soumission'=>'datetime','date_validation'=>'datetime'];
 
     public function stage()    { return $this->belongsTo(Stage::class); }
     public function etudiant() { return $this->belongsTo(Etudiant::class); }
+
+    public function getMentionFromNote(): string
+    {
+        if ($this->note === null) return '';
+        return match(true) {
+            $this->note >= 16 => 'Très bien',
+            $this->note >= 14 => 'Bien',
+            $this->note >= 12 => 'Assez bien',
+            $this->note >= 10 => 'Passable',
+            default           => 'Insuffisant',
+        };
+    }
 
     public function getBadgeClass(): string
     {

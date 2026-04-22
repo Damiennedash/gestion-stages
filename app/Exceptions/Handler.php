@@ -19,4 +19,14 @@ class Handler extends ExceptionHandler
             //
         });
     }
+
+    public function render($request, Throwable $e)
+    {
+        // Si le token CSRF expire → rediriger vers login proprement
+        if ($e instanceof \Illuminate\Session\TokenMismatchException) {
+            return redirect()->route('login')
+                ->with('error', 'Votre session a expiré. Veuillez vous reconnecter.');
+        }
+        return parent::render($request, $e);
+    }
 }

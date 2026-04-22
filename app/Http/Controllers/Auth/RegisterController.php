@@ -41,6 +41,7 @@ class RegisterController extends Controller
             'password' => Hash::make($request->password),
             'role'     => 'etudiant',
             'phone'    => $request->phone,
+            'actif'    => true,
         ]);
 
         Etudiant::create([
@@ -78,6 +79,7 @@ class RegisterController extends Controller
             'email'    => $request->email,
             'password' => Hash::make($request->password),
             'role'     => 'entreprise',
+            'actif'    => true,
         ]);
 
         Entreprise::create([

@@ -87,8 +87,15 @@ class UserController extends Controller
     // ── Tuteurs ────────────────────────────────────────────────────
     public function tuteurs()
     {
-        $tuteurs = Tuteur::with('user')->withCount('stages')->paginate(15);
-        return view('admin.tuteurs.index', compact('tuteurs'));
+        $tuteurs = Tuteur::with(['user', 'stages.etudiant.user', 'stages.entreprise'])
+                         ->withCount('stages')
+                         ->paginate(15);
+
+        $stagesSanstuteur = \App\Models\Stage::whereNull('tuteur_id')
+                             ->with(['etudiant.user', 'entreprise'])
+                             ->get();
+
+        return view('admin.tuteurs.index', compact('tuteurs', 'stagesSanstuteur'));
     }
 
     public function createTuteur()

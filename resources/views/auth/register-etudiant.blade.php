@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription Étudiant — StagesPro</title>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         * { box-sizing:border-box; margin:0; padding:0; }
-        body { font-family:'Sora',sans-serif; min-height:100vh; display:flex; }
+        body { font-family:'Plus Jakarta Sans',sans-serif; min-height:100vh; display:flex; }
 
         /* ── Panneau gauche : photo ── */
         .panel-left {
@@ -48,7 +48,7 @@
         .form-label { font-size:.78rem; font-weight:600; color:#334155; margin-bottom:.3rem; }
         .form-control, .form-select {
             border:1.5px solid #E2E8F0; border-radius:8px;
-            font-family:'Sora',sans-serif; font-size:.85rem;
+            font-family:'Plus Jakarta Sans',sans-serif; font-size:.85rem;
             padding:.5rem .75rem;
         }
         .form-control:focus, .form-select:focus { border-color:#1B4FD8; box-shadow:0 0 0 3px rgba(27,79,216,.1); outline:none; }
@@ -64,7 +64,7 @@
 
         .btn-submit {
             background:#1B4FD8; color:#fff; border:none; border-radius:8px;
-            font-family:'Sora',sans-serif; font-weight:600; font-size:.9rem;
+            font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:.9rem;
             padding:.7rem; width:100%; margin-top:1.25rem;
             transition:background .2s;
         }

@@ -24,7 +24,8 @@
                 <thead><tr>
                     <th class="ps-3">Rapport</th>
                     <th>Étudiant</th>
-                    <th>Stage / Entreprise</th>
+                    <th>Entreprise</th>
+                    <th>Note tuteur</th>
                     <th>Soumis le</th>
                     <th>Statut</th>
                     <th>Actions</th>
@@ -35,29 +36,27 @@
                         <td class="ps-3">
                             <div class="fw-500" style="font-size:.875rem">{{ $r->titre }}</div>
                             @if($r->fichier_path)
-                            <a href="{{ asset('storage/'.$r->fichier_path) }}" target="_blank" style="font-size:.75rem">
-                                <i class="bi bi-download me-1"></i>Télécharger
+                            <a href="{{ asset('storage/'.$r->fichier_path) }}" target="_blank" style="font-size:.75rem; color:#64748B">
+                                <i class="bi bi-file-earmark-pdf me-1 text-danger"></i>Voir le fichier
                             </a>
                             @endif
                         </td>
                         <td style="font-size:.85rem">{{ $r->etudiant->user->name }}</td>
                         <td style="font-size:.82rem">{{ $r->stage->entreprise->nom }}</td>
+                        <td>
+                            @if($r->note !== null)
+                                <span class="badge bg-primary">{{ number_format($r->note,1) }}/20</span>
+                                <div style="font-size:.72rem; color:#64748B">{{ $r->mention }}</div>
+                            @else
+                                <span class="text-muted" style="font-size:.78rem">—</span>
+                            @endif
+                        </td>
                         <td style="font-size:.82rem">{{ $r->date_soumission->format('d/m/Y') }}</td>
                         <td><span class="badge bg-{{ $r->getBadgeClass() }}">{{ $r->getLibelleStatut() }}</span></td>
                         <td>
-                            <div class="d-flex gap-1">
-                                <a href="{{ route('admin.rapports.show', $r) }}" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-eye"></i>
-                                </a>
-                                @if(in_array($r->statut, ['soumis','valide_tuteur']))
-                                <form action="{{ route('admin.rapports.valider', $r) }}" method="POST">
-                                    @csrf
-                                    <button class="btn btn-sm btn-outline-success" title="Valider final">
-                                        <i class="bi bi-check-all"></i>
-                                    </button>
-                                </form>
-                                @endif
-                            </div>
+                            <a href="{{ route('admin.rapports.show', $r) }}" class="btn btn-sm btn-primary">
+                                <i class="bi bi-eye me-1"></i>Voir
+                            </a>
                         </td>
                     </tr>
                     @empty

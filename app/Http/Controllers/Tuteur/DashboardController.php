@@ -11,4 +11,10 @@ class DashboardController extends Controller {
         $rapports = Rapport::whereHas('stage', fn($q) => $q->where('tuteur_id',$tuteur->id))->whereIn('statut',['soumis'])->with(['etudiant.user'])->latest()->take(5)->get();
         return view('tuteur.dashboard.index', compact('tuteur','stages','visites','rapports'));
     }
+
+    public function etudiants() {
+        $tuteur = Auth::user()->tuteur;
+        $stages = $tuteur->stages()->with(['etudiant.user','entreprise','rapports'])->latest()->get();
+        return view('tuteur.etudiants.index', compact('stages'));
+    }
 }

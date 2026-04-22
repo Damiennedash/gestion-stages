@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 // ── Authentification ────────────────────────────────────────────────────────
-Route::get('/',      fn() => redirect()->route('login'));
+Route::get('/', fn() => view('welcome'))->name('home');
 Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login',[App\Http\Controllers\Auth\LoginController::class, 'login'])->name('login.post');
 Route::post('/logout',[App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
@@ -84,6 +84,11 @@ Route::prefix('etudiant')->name('etudiant.')->middleware(['auth', 'role:etudiant
     // Profil
     Route::get('/profil',                       [App\Http\Controllers\Etudiant\ProfilController::class, 'edit'])->name('profil');
     Route::put('/profil',                       [App\Http\Controllers\Etudiant\ProfilController::class, 'update'])->name('profil.update');
+
+    // Chat tuteur
+    Route::get('/chat',                         [App\Http\Controllers\Etudiant\ChatController::class, 'index'])->name('chat');
+    Route::post('/chat/send',                   [App\Http\Controllers\Etudiant\ChatController::class, 'send'])->name('chat.send');
+    Route::get('/chat/poll',                    [App\Http\Controllers\Etudiant\ChatController::class, 'poll'])->name('chat.poll');
 });
 
 // ═══════════════════════════════════════════════════════════════════
@@ -119,6 +124,7 @@ Route::prefix('entreprise')->name('entreprise.')->middleware(['auth', 'role:entr
 Route::prefix('tuteur')->name('tuteur.')->middleware(['auth', 'role:tuteur'])->group(function () {
 
     Route::get('/dashboard',                    [App\Http\Controllers\Tuteur\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/etudiants',                    [App\Http\Controllers\Tuteur\DashboardController::class, 'etudiants'])->name('etudiants');
 
     // Visites
     Route::get('/visites',                      [App\Http\Controllers\Tuteur\VisiteController::class, 'index'])->name('visites');
@@ -126,6 +132,11 @@ Route::prefix('tuteur')->name('tuteur.')->middleware(['auth', 'role:tuteur'])->g
     Route::post('/visites',                     [App\Http\Controllers\Tuteur\VisiteController::class, 'store'])->name('visites.store');
     Route::get('/visites/{visite}/edit',        [App\Http\Controllers\Tuteur\VisiteController::class, 'edit'])->name('visites.edit');
     Route::put('/visites/{visite}',             [App\Http\Controllers\Tuteur\VisiteController::class, 'update'])->name('visites.update');
+
+    // Chat étudiant
+    Route::get('/chat/{stage}',                 [App\Http\Controllers\Tuteur\ChatController::class, 'index'])->name('chat');
+    Route::post('/chat/{stage}/send',           [App\Http\Controllers\Tuteur\ChatController::class, 'send'])->name('chat.send');
+    Route::get('/chat/{stage}/poll',            [App\Http\Controllers\Tuteur\ChatController::class, 'poll'])->name('chat.poll');
 
     // Rapports
     Route::get('/rapports',                     [App\Http\Controllers\Tuteur\RapportController::class, 'index'])->name('rapports');

@@ -16,9 +16,30 @@ class RapportController extends Controller {
         return view('tuteur.rapports.show', compact('rapport'));
     }
     public function valider(Request $request, Rapport $rapport) {
-        $rapport->update(['statut'=>'valide_tuteur','commentaire_tuteur'=>$request->commentaire,'date_validation'=>now()]);
-        Notification::create(['user_id'=>$rapport->etudiant->user_id,'titre'=>'Rapport valide','message'=>"Votre rapport {$rapport->titre} a ete valide",'type'=>'success']);
-        return back()->with('success','Rapport valide.');
+        $request->validate([
+            'note'        => 'nullable|numeric|min:0|max:20',
+            'commentaire' => 'nullable|string|max:2000',
+        ]);
+
+        $note    = $request->note !== null ? (float) $request->note : null;
+        $mention = $note !== null ? $rapport->fill(['note' => $note])->getMentionFromNote() : null;
+
+        $rapport->update([
+            'statut'            => 'valide_tuteur',
+            'commentaire_tuteur'=> $request->commentaire,
+            'note'              => $note,
+            'mention'           => $mention,
+            'date_validation'   => now(),
+        ]);
+
+        $noteStr = $note !== null ? " — Note : {$note}/20 ({$mention})" : '';
+        Notification::create([
+            'user_id' => $rapport->etudiant->user_id,
+            'titre'   => 'Rapport validé par le tuteur',
+            'message' => "Votre rapport \"{$rapport->titre}\" a été validé par votre tuteur{$noteStr}.",
+            'type'    => 'success',
+        ]);
+        return back()->with('success', 'Rapport validé avec succès.');
     }
     public function refuser(Request $request, Rapport $rapport) {
         $request->validate(['commentaire_tuteur'=>'required|string']);
