@@ -4,26 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion — StagesPro</title>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
         body {
-            font-family: 'Sora', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             min-height: 100vh; margin: 0;
             display: flex;
             background: #0F172A;
         }
         .left-panel {
             flex: 1; display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #1B4FD8 0%, #0F172A 100%);
+            background: url('/images/students.jpg') center center / cover no-repeat;
             padding: 2rem; position: relative; overflow: hidden;
         }
         .left-panel::before {
             content: '';
             position: absolute; inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background: linear-gradient(135deg, rgba(27,79,216,.75) 0%, rgba(15,23,42,.85) 100%);
         }
         .left-content { position: relative; color: #fff; max-width: 400px; }
         .left-content .logo { font-size: 3rem; margin-bottom: 1rem; }
@@ -42,14 +42,14 @@
         .form-label { font-size: .82rem; font-weight: 600; color: #334155; margin-bottom: .35rem; }
         .form-control {
             border: 1.5px solid #E2E8F0; border-radius: 8px; padding: .65rem .9rem;
-            font-size: .875rem; font-family: 'Sora', sans-serif;
+            font-size: .875rem; font-family: 'Plus Jakarta Sans', sans-serif;
             transition: border-color .2s, box-shadow .2s;
         }
         .form-control:focus { border-color: #1B4FD8; box-shadow: 0 0 0 3px rgba(27,79,216,.12); outline: none; }
         .btn-login {
             background: #1B4FD8; color: #fff; border: none; border-radius: 8px;
             padding: .75rem; font-size: .9rem; font-weight: 600; width: 100%;
-            font-family: 'Sora', sans-serif; cursor: pointer; transition: background .2s, transform .1s;
+            font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: background .2s, transform .1s;
         }
         .btn-login:hover { background: #1340B0; }
         .btn-login:active { transform: scale(.99); }
@@ -64,6 +64,10 @@
         }
         .register-links a:hover { border-color: #1B4FD8; color: #1B4FD8; background: rgba(27,79,216,.04); }
         .alert-danger { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; font-size: .82rem; border-radius: 8px; padding: .75rem 1rem; }
+        .input-group-pw { position: relative; }
+        .input-group-pw .form-control { padding-right: 2.75rem; }
+        .btn-eye { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94A3B8; cursor: pointer; padding: 0; font-size: 1rem; z-index: 5; }
+        .btn-eye:hover { color: #1B4FD8; }
 
         @media (max-width: 768px) {
             body { flex-direction: column; }
@@ -108,7 +112,10 @@
             </div>
             <div class="mb-3">
                 <label class="form-label">Mot de passe</label>
-                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                <div class="input-group-pw">
+                    <input type="password" name="password" id="pw-login" class="form-control" placeholder="••••••••" required>
+                    <button type="button" class="btn-eye" onclick="togglePw('pw-login',this)"><i class="bi bi-eye"></i></button>
+                </div>
             </div>
             <div class="d-flex align-items-center justify-content-between mb-4">
                 <div class="form-check" style="font-size:.82rem">
@@ -132,6 +139,19 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    function togglePw(id, btn) {
+        const inp = document.getElementById(id);
+        const icon = btn.querySelector('i');
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            icon.classList.replace('bi-eye', 'bi-eye-slash');
+        } else {
+            inp.type = 'password';
+            icon.classList.replace('bi-eye-slash', 'bi-eye');
+        }
+    }
+    </script>
 </body>
 </html>
 <?php /**PATH C:\gestion-stages\resources\views/auth/login.blade.php ENDPATH**/ ?>
